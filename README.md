@@ -12,7 +12,7 @@ Collection of playbooks to download and install devops tools
 you need on your servers:
 
 * a debian based distro
-* sudo user with NOPASSWD enabled
+* sudo user with NOPASSWD enabled on the servers
 * launch the playbooks as the same user from the remote system (example: if client has userx the servers must have userx)
 
 # how to add a new inventory
