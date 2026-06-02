@@ -1,0 +1,4 @@
+- name: installing docker
+  hosts: all
+  roles:
+    - docker

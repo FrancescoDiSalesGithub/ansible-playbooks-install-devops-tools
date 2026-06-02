@@ -1,0 +1,4 @@
+- name: installing git
+  hosts: all
+  roles:
+    - git

@@ -1,0 +1,4 @@
+- name: installing docker compose
+  hosts: all
+  roles:
+    - docker-compose
