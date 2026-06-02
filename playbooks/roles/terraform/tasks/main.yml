@@ -28,3 +28,8 @@
         src: "{{destinationPath }}/terraform"
         dest: "/usr/bin/terraform"
         remote_src: true
+
+    - name: fixing linux permissions
+      file:
+        path: /usr/bin/terraform
+        mode: 755
