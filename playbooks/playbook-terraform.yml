@@ -1,0 +1,6 @@
+- name: installing terraform
+  hosts: all
+  become: true
+  roles:
+    - terraform
+

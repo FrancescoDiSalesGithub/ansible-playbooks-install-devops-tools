@@ -1,0 +1,30 @@
+
+  
+
+    - name: checking target directory 
+      stat:
+        path: "{{ destinationPath }}"
+      register: output
+
+    - name: checking if target directory exists
+      fail:
+        msg: "the target directory does not exists"
+      when: not output.stat.exists
+
+    - name: downloading terraform
+      get_url:
+        url: "https://releases.hashicorp.com/terraform/{{ terraformVersion  }}/{{ terraformPackage }}"
+        dest: "{{ destinationPath }}"
+
+    - name: unzipping the terraform file
+      unarchive:
+          src: "{{ destinationPath }}/{{ terraformPackage }}"
+          dest: "{{ destinationPath }}"
+          remote_src: true
+
+
+    - name: moving the binary to /usr/bin
+      copy:
+        src: "{{destinationPath }}/terraform"
+        dest: "/usr/bin/terraform"
+        remote_src: true
